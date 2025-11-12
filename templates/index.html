@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星运先知 - 星座运势与易经卦象解析</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 星运先知</h1>
+            <p>星座运势与易经卦象解析</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#daily-fortune" class="active">每日运势</a></li>
+                <li><a href="#compatibility">星座配对</a></li>
+                <li><a href="#hexagram">卦象解析</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <!-- 每日运势部分 -->
+            <section id="daily-fortune" class="tab-content active">
+                <h2>🔮 星座每日运势</h2>
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="birth-date">出生日期：</label>
+                        <input type="date" id="birth-date" name="birth-date">
+                    </div>
+                    <div class="input-group">
+                        <label for="zodiac-select">或选择星座：</label>
+                        <div id="zodiac-grid" class="zodiac-grid">
+                            <input type="hidden" id="zodiac-select" name="zodiac-select" value="">
+                            <button type="button" class="zodiac-button" data-value="白羊座">白羊座</button>
+                            <button type="button" class="zodiac-button" data-value="金牛座">金牛座</button>
+                            <button type="button" class="zodiac-button" data-value="双子座">双子座</button>
+                            <button type="button" class="zodiac-button" data-value="巨蟹座">巨蟹座</button>
+                            <button type="button" class="zodiac-button" data-value="狮子座">狮子座</button>
+                            <button type="button" class="zodiac-button" data-value="处女座">处女座</button>
+                            <button type="button" class="zodiac-button" data-value="天秤座">天秤座</button>
+                            <button type="button" class="zodiac-button" data-value="天蝎座">天蝎座</button>
+                            <button type="button" class="zodiac-button" data-value="射手座">射手座</button>
+                            <button type="button" class="zodiac-button" data-value="摩羯座">摩羯座</button>
+                            <button type="button" class="zodiac-button" data-value="水瓶座">水瓶座</button>
+                            <button type="button" class="zodiac-button" data-value="双鱼座">双鱼座</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="timeframe">时间范围：</label>
+                        <select id="timeframe" name="timeframe">
+                            <option value="daily">每日运势</option>
+                        </select>
+                    </div>
+                    <button id="get-fortune" class="btn-primary">获取运势</button>
+                </div>
+                
+                <div id="fortune-result" class="result-section hidden">
+                    <div class="fortune-card">
+                        <div class="card-header">
+                            <h3 id="zodiac-name">白羊座运势</h3>
+                            <span id="fortune-date">2023-05-15</span>
+                        </div>
+                        <div class="overall-rating">
+                            <p>整体运势：<span id="overall-stars">★★★★☆</span></p>
+                            <p id="overall-desc">今日能量充沛，适合主动出击，但需注意避免冲动决策</p>
+                        </div>
+                        <div class="fortune-details">
+                            <div class="detail-item">
+                                <h4>爱情运</h4>
+                                <p id="love-fortune">情感和谐，适合深入交流</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4>事业运</h4>
+                                <p id="career-fortune">职场运势上升，适合展现能力</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4>财运</h4>
+                                <p id="wealth-fortune">财运不错，可适当投资</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4>健康运</h4>
+                                <p id="health-fortune">身体状态不错，继续保持</p>
+                            </div>
+                        </div>
+                        <div class="lucky-info">
+                            <p>幸运颜色：<span id="lucky-color">红色</span></p>
+                            <p>幸运数字：<span id="lucky-number">7</span></p>
+                        </div>
+                        <div class="advice-info">
+                            <p>宜：<span id="do-advice">适合主动出击, 适合开展新项目</span></p>
+                            <p>忌：<span id="avoid-advice">避免冲动消费, 避免与人争执</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 星座配对部分 -->
+            <section id="compatibility" class="tab-content">
+                <h2>💕 星座配对分析</h2>
+                <div class="input-section">
+                    <div class="pair-inputs">
+                        <div class="input-group">
+                            <label for="zodiac1">第一人星座：</label>
+                            <div id="zodiac-grid1" class="zodiac-grid">
+                                <input type="hidden" id="zodiac1" name="zodiac1" value="">
+                                <button type="button" class="zodiac-button" data-value="白羊座">白羊座</button>
+                                <button type="button" class="zodiac-button" data-value="金牛座">金牛座</button>
+                                <button type="button" class="zodiac-button" data-value="双子座">双子座</button>
+                                <button type="button" class="zodiac-button" data-value="巨蟹座">巨蟹座</button>
+                                <button type="button" class="zodiac-button" data-value="狮子座">狮子座</button>
+                                <button type="button" class="zodiac-button" data-value="处女座">处女座</button>
+                                <button type="button" class="zodiac-button" data-value="天秤座">天秤座</button>
+                                <button type="button" class="zodiac-button" data-value="天蝎座">天蝎座</button>
+                                <button type="button" class="zodiac-button" data-value="射手座">射手座</button>
+                                <button type="button" class="zodiac-button" data-value="摩羯座">摩羯座</button>
+                                <button type="button" class="zodiac-button" data-value="水瓶座">水瓶座</button>
+                                <button type="button" class="zodiac-button" data-value="双鱼座">双鱼座</button>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="zodiac2">第二人星座：</label>
+                            <div id="zodiac-grid2" class="zodiac-grid">
+                                <input type="hidden" id="zodiac2" name="zodiac2" value="">
+                                <button type="button" class="zodiac-button" data-value="白羊座">白羊座</button>
+                                <button type="button" class="zodiac-button" data-value="金牛座">金牛座</button>
+                                <button type="button" class="zodiac-button" data-value="双子座">双子座</button>
+                                <button type="button" class="zodiac-button" data-value="巨蟹座">巨蟹座</button>
+                                <button type="button" class="zodiac-button" data-value="狮子座">狮子座</button>
+                                <button type="button" class="zodiac-button" data-value="处女座">处女座</button>
+                                <button type="button" class="zodiac-button" data-value="天秤座">天秤座</button>
+                                <button type="button" class="zodiac-button" data-value="天蝎座">天蝎座</button>
+                                <button type="button" class="zodiac-button" data-value="射手座">射手座</button>
+                                <button type="button" class="zodiac-button" data-value="摩羯座">摩羯座</button>
+                                <button type="button" class="zodiac-button" data-value="水瓶座">水瓶座</button>
+                                <button type="button" class="zodiac-button" data-value="双鱼座">双鱼座</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compatibility-buttons">
+                        <button id="love-compatibility" class="btn-secondary">爱情配对分析</button>
+                        <button id="business-compatibility" class="btn-secondary">事业伙伴分析</button>
+                    </div>
+                </div>
+                
+                <div id="compatibility-result" class="result-section hidden">
+                    <div class="compatibility-card">
+                        <div class="card-header">
+                            <h3><span id="zodiac1-name">白羊座</span> ❤️ <span id="zodiac2-name">狮子座</span></h3>
+                            <span id="compatibility-score">匹配指数：85%</span>
+                        </div>
+                        <div class="compatibility-rating">
+                            <p>评级：<span id="compatibility-rating">完美匹配</span></p>
+                        </div>
+                        <div class="compatibility-description">
+                            <p id="compatibility-desc">白羊座与狮子座是天作之合，果断主动的白羊座与热情大方的狮子座在情感上高度契合。同属火象星座，彼此理解更加深刻。</p>
+                        </div>
+                        <div class="compatibility-advice">
+                            <h4>关系建议：</h4>
+                            <ul id="compatibility-advice-list">
+                                <li>同属火象星座，你们有相似的价值观和生活方式，继续保持这种默契。</li>
+                                <li>两个火象星座在一起，热情高涨，但要注意避免同时爆发情绪，学会冷静沟通。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 卦象解析部分 -->
+            <section id="hexagram" class="tab-content">
+                <h2>䷯ 易经卦象深度解析</h2>
+                <div class="input-section">
+                    <div class="user-inputs">
+                        <div class="input-group">
+                            <label for="user-name">姓名：</label>
+                            <input type="text" id="user-name" name="user-name" placeholder="请输入姓名">
+                        </div>
+                        <div class="input-group">
+                            <label for="birth-year">出生年份：</label>
+                            <input type="number" id="birth-year" name="birth-year" min="1900" max="2030" placeholder="例如：1990">
+                        </div>
+                        <div class="input-group">
+                            <label for="birth-month">出生月份：</label>
+                            <input type="number" id="birth-month" name="birth-month" min="1" max="12" placeholder="例如：5">
+                        </div>
+                        <div class="input-group">
+                            <label for="birth-day">出生日期：</label>
+                            <input type="number" id="birth-day" name="birth-day" min="1" max="31" placeholder="例如：15">
+                        </div>
+                        <div class="input-group">
+                            <label for="birth-hour">出生时辰（24小时制）：</label>
+                            <input type="number" id="birth-hour" name="birth-hour" min="0" max="23" placeholder="例如：14">
+                        </div>
+                    </div>
+                    
+                    <h3>配对对象信息</h3>
+                    <div class="user-inputs">
+                        <div class="input-group">
+                            <label for="user2-name">对方姓名：</label>
+                            <input type="text" id="user2-name" name="user2-name" placeholder="请输入对方姓名">
+                        </div>
+                        <div class="input-group">
+                            <label for="user2-birth-year">对方出生年份：</label>
+                            <input type="number" id="user2-birth-year" name="user2-birth-year" min="1900" max="2030" placeholder="例如：1990">
+                        </div>
+                        <div class="input-group">
+                            <label for="user2-birth-month">对方出生月份：</label>
+                            <input type="number" id="user2-birth-month" name="user2-birth-month" min="1" max="12" placeholder="例如：5">
+                        </div>
+                        <div class="input-group">
+                            <label for="user2-birth-day">对方出生日期：</label>
+                            <input type="number" id="user2-birth-day" name="user2-birth-day" min="1" max="31" placeholder="例如：15">
+                        </div>
+                        <div class="input-group">
+                            <label for="user2-birth-hour">对方出生时辰（24小时制）：</label>
+                            <input type="number" id="user2-birth-hour" name="user2-birth-hour" min="0" max="23" placeholder="例如：14">
+                        </div>
+                    </div>
+                    
+                    <div class="hexagram-buttons">
+                        <button id="get-hexagram" class="btn-primary">生成卦象</button>
+                        <button id="hexagram-compatibility" class="btn-secondary">卦象配对分析</button>
+                    </div>
+                </div>
+                
+                <div id="hexagram-result" class="result-section hidden">
+                    <div class="hexagram-card">
+                        <div class="card-header">
+                            <h3>您的卦象解析</h3>
+                            <span id="gan-zhi">庚子年</span>
+                        </div>
+                        <div class="hexagram-info">
+                            <div class="trigrams">
+                                <div class="trigram">
+                                    <h4>上卦</h4>
+                                    <div class="trigram-symbol" id="upper-trigram-symbol">☰</div>
+                                    <p id="upper-trigram-name">乾</p>
+                                </div>
+                                <div class="trigram">
+                                    <h4>下卦</h4>
+                                    <div class="trigram-symbol" id="lower-trigram-symbol">☰</div>
+                                    <p id="lower-trigram-name">乾</p>
+                                </div>
+                            </div>
+                            <div class="hexagram-representation">
+                                <div class="hexagram-symbol" id="hexagram-symbol">䷀</div>
+                                <p id="hexagram-name">乾为天</p>
+                            </div>
+                        </div>
+                        <div class="hexagram-analysis">
+                            <div class="analysis-section">
+                                <h4>爱情分析</h4>
+                                <p id="love-analysis">根据您的卦象乾(乾)上乾(乾)下，上卦为乾，代表刚健、主动，您在感情中可能表现得较为主动，有领导力，但需要注意不要过于强势。下卦为乾，说明您感情的基础是建立在自强不息、积极向上的态度上。五行属金，代表您在感情中注重品质和价值，可能比较实际，重视物质基础。</p>
+                            </div>
+                            <div class="analysis-section">
+                                <h4>事业分析</h4>
+                                <p id="career-analysis">根据您的卦象乾(乾)上乾(乾)下，上卦为乾，代表领导力和开创精神，您适合从事领导性工作，或需要创新突破的行业。下卦为乾，说明您事业的基础建立在自强不息、积极进取的态度上。五行属金，代表您在事业上注重效率和成果，适合金融、工程、管理等领域。</p>
+                            </div>
+                            <div class="analysis-section">
+                                <h4>五行分析</h4>
+                                <p id="element-analysis">您的五行属性为金，金象征贵重、坚固，代表您性格中有坚定、果断的特质。金能生水，您善于为他人提供支持和价值；但金克木，需要注意与创新变化相关的事务。上卦乾属金，下卦乾属金，金金相生，增强了您的果断和坚定特质。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 星运先知 - 星座运势与易经卦象解析</p>
+        </footer>
+    </div>
+    
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

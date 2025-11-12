@@ -1,0 +1,455 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    padding: 30px 0;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+/* 导航样式 */
+nav {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+}
+
+nav ul li {
+    flex: 1;
+    text-align: center;
+}
+
+nav ul li a {
+    display: block;
+    padding: 15px 20px;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* 主要内容区域 */
+main {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* 标题样式 */
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #4cc9f0;
+}
+
+/* 输入区域样式 */
+.input-section {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* 星座网格样式 */
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.zodiac-button {
+    padding: 12px 5px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.zodiac-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.zodiac-button.selected {
+    background: linear-gradient(45deg, #4361ee, #3a0ca3);
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.4);
+}
+
+.pair-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.user-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+/* 按钮样式 */
+.btn-primary,
+.btn-secondary {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px 5px;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #4361ee, #3a0ca3);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #7209b7, #f72585);
+    color: white;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.compatibility-buttons,
+.hexagram-buttons {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* 结果区域样式 */
+.result-section {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.result-section.hidden {
+    display: none;
+}
+
+/* 运势卡片样式 */
+.fortune-card {
+    background: linear-gradient(135deg, rgba(67, 97, 238, 0.2) 0%, rgba(58, 12, 163, 0.2) 100%);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    color: #4cc9f0;
+}
+
+.overall-rating p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+#overall-stars {
+    color: #ffd700;
+    font-size: 1.3rem;
+}
+
+.fortune-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.detail-item h4 {
+    color: #f72585;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.lucky-info,
+.advice-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lucky-info p,
+.advice-info p {
+    margin: 5px 0;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* 配对卡片样式 */
+.compatibility-card {
+    background: linear-gradient(135deg, rgba(114, 9, 183, 0.2) 0%, rgba(247, 37, 133, 0.2) 100%);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.compatibility-rating {
+    margin: 15px 0;
+    font-size: 1.2rem;
+}
+
+.compatibility-rating span {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.compatibility-description {
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.compatibility-advice h4 {
+    margin-bottom: 15px;
+    color: #4cc9f0;
+}
+
+.compatibility-advice ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.compatibility-advice ul li {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    position: relative;
+    padding-left: 30px;
+}
+
+.compatibility-advice ul li::before {
+    content: "✦";
+    position: absolute;
+    left: 10px;
+    color: #f72585;
+}
+
+/* 卦象卡片样式 */
+.hexagram-card {
+    background: linear-gradient(135deg, rgba(2, 48, 71, 0.2) 0%, rgba(33, 158, 188, 0.2) 100%);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.hexagram-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 30px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.trigrams {
+    display: flex;
+    gap: 40px;
+}
+
+.trigram {
+    text-align: center;
+}
+
+.trigram-symbol {
+    font-size: 3rem;
+    margin: 10px 0;
+}
+
+.trigram h4 {
+    color: #f72585;
+}
+
+.hexagram-representation {
+    text-align: center;
+}
+
+.hexagram-symbol {
+    font-size: 5rem;
+    margin: 10px 0;
+}
+
+.hexagram-name {
+    font-size: 1.5rem;
+    color: #4cc9f0;
+}
+
+.hexagram-analysis {
+    margin-top: 30px;
+}
+
+.analysis-section {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.analysis-section h4 {
+    color: #4cc9f0;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.analysis-section p {
+    line-height: 1.6;
+}
+
+/* 页脚样式 */
+footer {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* 隐藏的标签内容样式 */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    nav ul {
+        flex-direction: column;
+    }
+    
+    nav ul li a {
+        border-radius: 5px;
+        margin: 5px 0;
+    }
+    
+    .pair-inputs {
+        grid-template-columns: 1fr;
+    }
+    
+    .fortune-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .hexagram-info {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .trigrams {
+        gap: 20px;
+    }
+}
